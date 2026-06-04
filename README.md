@@ -35,3 +35,14 @@ module "ec2" {
 |--------|-------------|
 | instance_id | ID de la instancia EC2 creada |
 | instance_ip | IP privada de la instancia EC2 |
+
+## Dependencias
+- Terraform >= 1.0.0
+- AWS Provider ~> 5.0
+- Credenciales AWS configuradas con permisos para EC2
+- **Requiere outputs del módulo terraform-aws-vpc-rojas:**
+  - `subnet_ids` - ID de la subnet donde se desplegará la instancia
+  - `security_group_id` - ID del security group asociado a la instancia
+
+## Recursos creados
+- `aws_instance` - Instancia EC2 con AMI y tipo configurables
